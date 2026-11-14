@@ -165,12 +165,11 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 Description: In this step, we'll install Calico, a powerful networking solution, to facilitate on-premises deployments in your Kubernetes cluster.
 
 Install the operator on your cluster.\
-`kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.0/manifests/tigera-operator.yaml`
-
-Download the custom resources necessary to configure Calico.\
-`curl https://raw.githubusercontent.com/projectcalico/calico/v3.29.0/manifests/custom-resources.yaml -O`
+`kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.0/manifests/v3_projectcalico_org.yaml`
+`kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.0/manifests/tigera-operator.yaml`
 
 If you wish to customize the Calico install, customize the downloaded custom-resources.yaml manifest locally and Create the manifest in order to install Calico.
+`curl -O https://raw.githubusercontent.com/projectcalico/calico/v3.33.0/manifests/custom-resources.yaml`
 `kubectl create -f custom-resources.yaml`
 
 ## 7. Print Join token for worker Node to join Cluster (Master Node).
